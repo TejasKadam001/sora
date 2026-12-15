@@ -1,0 +1,11 @@
+.DS_Store
+mac/.build/
+mac/Sora.app/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+windows/Sora.exe
+windows/*.o
+website/screenshots/
+website/
