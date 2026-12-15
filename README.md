@@ -65,21 +65,88 @@ Every audio packet starts with a 20-byte header, then the samples.
 - Auto-reconnect, auto-start at login (Mac, Windows), Mac menu-bar mini player and hotkeys, Windows tray icon.
 - Windows full-screen dashboard (F11).
 
-## Install
+## Install, step by step
 
-**Mac.** Unzip, drag Sora to Applications and open it. The app is not signed, so if macOS warns, right-click it and choose Open. Allow audio capture when asked.
+Pick your device. Every download comes from the [latest release](https://github.com/TejasKadam001/sora/releases/latest).
 
-**Windows.** Run `Sora-Windows.exe`. There is no installer. If SmartScreen warns, choose More info, then Run anyway. Allow Private networks when Windows asks about network access.
+### Mac
 
-**Android.** Open `Sora-Android.apk` on the phone and allow installs from your browser when asked.
+1. [Download Sora-Mac.zip](https://github.com/TejasKadam001/sora/releases/latest/download/Sora-Mac.zip).
+2. Double-click the zip to unzip it.
+3. Drag **Sora** into your **Applications** folder.
+4. Open Sora. The app is not signed, so macOS may warn you. If it does, right-click Sora, choose **Open**, then **Open** again. You only do this once.
+5. When macOS asks to allow audio capture, choose **Allow**. Sora needs it to share what your Mac is playing.
 
-## Use it
+### Windows
 
-1. On the host, open Sora and press **Start sharing**.
-2. On every other device, open Sora and tap the host in the list (found automatically). If it is not found, type the host's address and the 4-digit code.
-3. If one speaker (for example Bluetooth) is slightly off, adjust its offset.
+1. [Download Sora-Windows.exe](https://github.com/TejasKadam001/sora/releases/latest/download/Sora-Windows.exe).
+2. Double-click the file. There is no installer, it just opens.
+3. If SmartScreen says "Windows protected your PC", choose **More info**, then **Run anyway**.
+4. When Windows asks about network access, tick **Private networks** and choose **Allow**.
+5. Press **F11** for the full-screen dashboard.
 
-Uninstall: Mac, run `mac/uninstall-universal-synccast.sh`. Windows, delete the exe. Android, uninstall normally.
+### Android
+
+1. On the phone, [download Sora-Android.apk](https://github.com/TejasKadam001/sora/releases/latest/download/Sora-Android.apk).
+2. Open the downloaded file.
+3. If Android asks, allow installs from your browser (or file manager) and continue.
+4. Tap **Install**, then **Open**.
+
+Older versions are on the [Releases page](https://github.com/TejasKadam001/sora/releases).
+
+## How to use it
+
+You need two or more devices on the **same network** (the same Wi-Fi, or a cable to the same router). One device is the **host** and plays the sound. Every other device is a **speaker**.
+
+### 1. Start a party on the host
+
+The host is usually the Mac, because it has the most options.
+
+1. Open Sora on the host and go to the **Play** page.
+2. Choose what to share: **This Mac** (everything the Mac plays), **One app**, or **Line-in**. You can also add songs or a web link and play those.
+3. Press **Start sharing**. The party is now open.
+
+### 2. Get the join code
+
+1. On the host, open the **Speakers** page.
+2. You will see a 4-digit **join code** and a **QR code**. Tell your friends the code, or let them scan the QR.
+3. Prefer an open room? Press **Code off** and anyone on your network can join without one.
+
+### 3. Join from the other devices
+
+On each friend's phone, laptop or PC:
+
+1. Install Sora using the steps above.
+2. Open the **Listen** page.
+3. Tap the host in the list (it is found automatically), then enter the 4-digit code and press **Join**.
+4. If the host is not listed, type its IP address and the code under **Join by code**. Android can also open the `usc://` link from the QR using any camera app.
+
+That device is now a speaker and plays in sync with the others.
+
+### 4. Tune the room
+
+- **Speakers page (host):** a master volume for everyone, and per-speaker volume, mute and left / right / mono channel.
+- **Zones:** put speakers into up to three rooms and send each room something different. For example, a film in the lounge and a playlist in the kitchen (Mac host).
+- **Offset:** if one speaker (a Bluetooth speaker, for example) sounds slightly early or late, nudge its offset. Sora remembers it for next time.
+- **Settings:** pick how tight the delay is (Lowest, Safe or Extra safe), and switch 24-bit audio, packet repair and smoothing on or off.
+- **Sync health:** each speaker shows a score from 0 to 100 so you can see who is struggling.
+
+To stop, press **Stop sharing** on the host, or **Leave** on a speaker.
+
+## What it is good for
+
+- **House parties.** Put a speaker in every room and walk around without an echo.
+- **Movie or music nights.** Use the lounge laptop, the kitchen phone and a Mac together as one bigger sound.
+- **Working from home.** Join your laptop and phone speakers into one wider sound at your desk.
+- **Different rooms, different sound.** Use zones to play two things at once in the same house.
+- **Old devices.** Turn a spare phone or PC into a speaker.
+
+## Troubleshooting
+
+- **The host is not listed.** Check both devices are on the same Wi-Fi, and that Windows allowed Private networks. Then type the host's IP address.
+- **Wrong code.** The code is four digits and is shown on the host's Speakers page. A wrong code gets no sound.
+- **Stutters on Wi-Fi.** Use a cable on the host if you can, or choose Safe or Extra safe in Settings.
+- **One speaker is out of step.** Adjust that speaker's offset on the host's Speakers page. Bluetooth speakers add their own delay.
 
 ## Build from source
 
